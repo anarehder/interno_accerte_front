@@ -1,87 +1,98 @@
 import axios from "axios";
+import { msalInstance } from "./authConfig";
+import { getIdToken } from "./graph";
 
 const BASE_URL = import.meta.env.VITE_BACKEND_URL;
 
-function criarEmissor(body){
-    return axios.post(`${BASE_URL}/certificados/criar/emissor`, body)
+async function getAuthHeaders() {
+    const idToken = await getIdToken(msalInstance, msalInstance.getAllAccounts());
+    return { headers: { Authorization: `Bearer ${idToken}` } };
 }
 
-function buscarEmissor(body){
-    return axios.post(`${BASE_URL}/certificados/buscar/emissor`, body)
+async function criarEmissor(body){
+    return axios.post(`${BASE_URL}/certificados/criar/emissor`, body, await getAuthHeaders())
 }
 
-function criarNivel(body){
-    return axios.post(`${BASE_URL}/certificados/criar/niveis`, body)
+async function buscarEmissor(body){
+    return axios.post(`${BASE_URL}/certificados/buscar/emissor`, body, await getAuthHeaders())
 }
 
-function buscarNivel(body){
-    return axios.post(`${BASE_URL}/certificados/buscar/niveis`, body)
+async function criarNivel(body){
+    return axios.post(`${BASE_URL}/certificados/criar/niveis`, body, await getAuthHeaders())
 }
 
-function criarCertificacao(body){
-    return axios.post(`${BASE_URL}/certificados/criar/certificacao`, body)
+async function buscarNivel(body){
+    return axios.post(`${BASE_URL}/certificados/buscar/niveis`, body, await getAuthHeaders())
 }
 
-function buscarCertificacao(body){
-    return axios.post(`${BASE_URL}/certificados/buscar/certificacao`, body)
+async function criarCertificacao(body){
+    return axios.post(`${BASE_URL}/certificados/criar/certificacao`, body, await getAuthHeaders())
 }
 
-function buscarCertificacaoPorEmissor(emissorId, body){
-    return axios.post(`${BASE_URL}/certificados/buscar/certificacao/${emissorId}`, body)
+async function buscarCertificacao(body){
+    return axios.post(`${BASE_URL}/certificados/buscar/certificacao`, body, await getAuthHeaders())
 }
 
-function criarCertFunc(body){
-    return axios.post(`${BASE_URL}/certificados/criar/funcionariocert`, body)
+async function buscarCertificacaoPorEmissor(emissorId, body){
+    return axios.post(`${BASE_URL}/certificados/buscar/certificacao/${emissorId}`, body, await getAuthHeaders())
 }
 
-function buscarListaCertsNiveis(body){
-    return axios.post(`${BASE_URL}/certificados/lista/niveis`, body)
+async function criarCertFunc(body){
+    return axios.post(`${BASE_URL}/certificados/criar/funcionariocert`, body, await getAuthHeaders())
 }
 
-function buscarListaCertsNiveisEmissor(body, emissorId){
-    return axios.post(`${BASE_URL}/certificados/lista/niveis/emissor/${emissorId}`, body)
+async function buscarListaCertsNiveis(body){
+    return axios.post(`${BASE_URL}/certificados/lista/niveis`, body, await getAuthHeaders())
 }
 
-function buscarTop3Geral(body){
-    return axios.post(`${BASE_URL}/certificados/top3/all`, body)
+async function buscarListaCertsNiveisEmissor(body, emissorId){
+    return axios.post(`${BASE_URL}/certificados/lista/niveis/emissor/${emissorId}`, body, await getAuthHeaders())
 }
 
-function buscarListaFuncCerts(body){
-    return axios.post(`${BASE_URL}/certificados/lista/funcionarios`, body)
+async function buscarTop3Geral(body){
+    return axios.post(`${BASE_URL}/certificados/top3/all`, body, await getAuthHeaders())
 }
 
-function editarStatus(body){
-    return axios.post(`${BASE_URL}/certificados/editar/certificacao/status`, body)
+async function buscarListaFuncCerts(body){
+    return axios.post(`${BASE_URL}/certificados/lista/funcionarios`, body, await getAuthHeaders())
 }
 
-function buscarListaValores(body){
-    return axios.post(`${BASE_URL}/certificados/lista/agrupada`, body)
+async function editarStatus(body){
+    return axios.post(`${BASE_URL}/certificados/editar/certificacao/status`, body, await getAuthHeaders())
 }
 
-function editarCertificacao(body, id){
-    return axios.post(`${BASE_URL}/certificados/editar/certificacao/id/${id}`, body)
+async function buscarListaValores(body){
+    return axios.post(`${BASE_URL}/certificados/lista/agrupada`, body, await getAuthHeaders())
 }
 
-function buscarCertificacaoPorId(id){
-    return axios.get(`${BASE_URL}/certificados/buscar/certificacao/id/${id}`)
+async function editarCertificacao(body, id){
+    return axios.post(`${BASE_URL}/certificados/editar/certificacao/id/${id}`, body, await getAuthHeaders())
 }
 
-function editarCertificacaoFuncionario(body, id){
-    return axios.post(`${BASE_URL}/certificados/editar/funcionariocert/id/${id}`, body)
+async function buscarCertificacaoPorId(id){
+    return axios.get(`${BASE_URL}/certificados/buscar/certificacao/id/${id}`, await getAuthHeaders())
 }
 
-function buscarCertificacaoFuncionarioPorId(id){
-    return axios.get(`${BASE_URL}/certificados/buscar/funcionariocert/id/${id}`)
+async function editarCertificacaoFuncionario(body, id){
+    return axios.post(`${BASE_URL}/certificados/editar/funcionariocert/id/${id}`, body, await getAuthHeaders())
 }
 
-function deletarCertificacao(body, id){
+async function buscarCertificacaoFuncionarioPorId(id){
+    return axios.get(`${BASE_URL}/certificados/buscar/funcionariocert/id/${id}`, await getAuthHeaders())
+}
+
+async function deletarCertificacao(body, id){
+    const authHeaders = await getAuthHeaders();
     return axios.delete(`${BASE_URL}/certificados/deletar/certificacao/${id}`, {
+        ...authHeaders,
         data: body
     })
 }
 
-function deletarCertificacaoFuncionario(body, id){
+async function deletarCertificacaoFuncionario(body, id){
+    const authHeaders = await getAuthHeaders();
     return axios.delete(`${BASE_URL}/certificados/deletar/funcionariocert/${id}`, {
+        ...authHeaders,
         data: body
     })
 }
