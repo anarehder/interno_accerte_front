@@ -16,28 +16,28 @@ async function getPosts() {
     return axios.get(`${BASE_URL}/linkedin/posts`, await getAuthHeaders());
 }
 
-function createUser(body) {
-    return axios.post(`${BASE_URL}/funcionarios/criar`, body);
+async function createUser(body) {
+    return axios.post(`${BASE_URL}/funcionarios/criar`, body, await getAuthHeaders());
 }
 
-function editUser(body) {
-    return axios.post(`${BASE_URL}/funcionarios/editar`, body);
+async function editUser(body) {
+    return axios.post(`${BASE_URL}/funcionarios/editar`, body, await getAuthHeaders());
 }
 
-function getVacation(email) {
-    return axios.get(`${BASE_URL}/ferias/filtros/email?email=${email}`);
+async function getVacation(email) {
+    return axios.get(`${BASE_URL}/ferias/filtros/email?email=${email}`, await getAuthHeaders());
 }
 
-function getEscala(){
-    return axios.get(`${BASE_URL}/escala`)
+async function getEscala(){
+    return axios.get(`${BASE_URL}/escala`, await getAuthHeaders())
 }
 
-function createEscala(body){
-    return axios.post(`${BASE_URL}/escala/criar`, body)
+async function createEscala(body){
+    return axios.post(`${BASE_URL}/escala/criar`, body, await getAuthHeaders())
 }
 
-function editScale(body){
-    return axios.post(`${BASE_URL}/escala/editar`, body)
+async function editScale(body){
+    return axios.post(`${BASE_URL}/escala/editar`, body, await getAuthHeaders())
 }
 
 async function getEscalaPadrao(){
@@ -48,57 +48,57 @@ async function salvarEscalaPadrao(body){
     return axios.post(`${BASE_URL}/escala-padrao/salvar`, body, await getAuthHeaders())
 }
 
-function createVacation(body){
-    return axios.post(`${BASE_URL}/ferias/criar`, body)
+async function createVacation(body){
+    return axios.post(`${BASE_URL}/ferias/criar`, body, await getAuthHeaders())
 }
 
-function createLicense(body){
-    return axios.post(`${BASE_URL}/escala/licencas`, body)
+async function createLicense(body){
+    return axios.post(`${BASE_URL}/escala/licencas`, body, await getAuthHeaders())
 }
 
-function getVacationByPeriod(inicio, fim){
-    return axios.get(`${BASE_URL}/ferias/filtros/periodo?inicio=${inicio}&fim=${fim}`)
+async function getVacationByPeriod(inicio, fim){
+    return axios.get(`${BASE_URL}/ferias/filtros/periodo?inicio=${inicio}&fim=${fim}`, await getAuthHeaders())
 }
 
-function getVacationByEmail(email){
-    return axios.get(`${BASE_URL}/ferias/filtros/email?email=${email}`)
+async function getVacationByEmail(email){
+    return axios.get(`${BASE_URL}/ferias/filtros/email?email=${email}`, await getAuthHeaders())
 }
 
-function getVacationAreaByPeriod(inicio, fim, body){
-    return axios.post(`${BASE_URL}/ferias/filtros/periodo?inicio=${inicio}&fim=${fim}`, body)
+async function getVacationAreaByPeriod(inicio, fim, body){
+    return axios.post(`${BASE_URL}/ferias/filtros/periodo?inicio=${inicio}&fim=${fim}`, body, await getAuthHeaders())
 }
 
-function getVacationAreaByEmail(email, body){
-    return axios.post(`${BASE_URL}/ferias/filtros/email?email=${email}`, body)
+async function getVacationAreaByEmail(email, body){
+    return axios.post(`${BASE_URL}/ferias/filtros/email?email=${email}`, body, await getAuthHeaders())
 }
 
-function getVacationByContract(tipoContrato){
-    return axios.get(`${BASE_URL}/ferias/filtros/contrato?contrato=${tipoContrato}`)
+async function getVacationByContract(tipoContrato){
+    return axios.get(`${BASE_URL}/ferias/filtros/contrato?contrato=${tipoContrato}`, await getAuthHeaders())
 }
 
-function getVagasInfo(){
-    return axios.get(`${BASE_URL}/vagas`)
+async function getVagasInfo(){
+    return axios.get(`${BASE_URL}/vagas`, await getAuthHeaders())
 }
 
-function createVagas(body){
-    return axios.post(`${BASE_URL}/vagas/criar`, body)
+async function createVagas(body){
+    return axios.post(`${BASE_URL}/vagas/criar`, body, await getAuthHeaders())
 }
 
-function deleteVagas(body){
-    return axios.post(`${BASE_URL}/vagas/delete`, body)
+async function deleteVagas(body){
+    return axios.post(`${BASE_URL}/vagas/delete`, body, await getAuthHeaders())
 }
 
 
-function getVagas(body){
-    return axios.post(`${BASE_URL}/vagas/buscar`, body)
+async function getVagas(body){
+    return axios.post(`${BASE_URL}/vagas/buscar`, body, await getAuthHeaders())
 }
 
-function getFullVagas(body){
-    return axios.post(`${BASE_URL}/vagas/buscar/completo`, body)
+async function getFullVagas(body){
+    return axios.post(`${BASE_URL}/vagas/buscar/completo`, body, await getAuthHeaders())
 }
 
-function editarVagaStatus(body){
-    return axios.post(`${BASE_URL}/vagas/editar/status`, body)
+async function editarVagaStatus(body){
+    return axios.post(`${BASE_URL}/vagas/editar/status`, body, await getAuthHeaders())
 }
 
 async function liberarEdicaoVaga(id, edicaoLiberada){
@@ -109,40 +109,40 @@ async function editarVaga(id, body){
     return axios.post(`${BASE_URL}/vagas/editar/${id}`, body, await getAuthHeaders())
 }
 
-function getSugestoes(){
-    return axios.get(`${BASE_URL}/sugestoes`)
+async function getSugestoes(){
+    return axios.get(`${BASE_URL}/sugestoes`, await getAuthHeaders())
 }
 
-function criarSugestoes(body){
-    return axios.post(`${BASE_URL}/sugestoes/criar`, body)
+async function criarSugestoes(body){
+    return axios.post(`${BASE_URL}/sugestoes/criar`, body, await getAuthHeaders())
 }
 
-function getOnCallsPagerDuty(){
-    return axios.get(`${BASE_URL}/pagerduty/oncalls`)
+async function getOnCallsPagerDuty(){
+    return axios.get(`${BASE_URL}/pagerduty/oncalls`, await getAuthHeaders())
 }
 
-function getEscalaPagerDuty(params){
-    return axios.get(`${BASE_URL}/pagerduty/escala?${params}`)
+async function getEscalaPagerDuty(params){
+    return axios.get(`${BASE_URL}/pagerduty/escala?${params}`, await getAuthHeaders())
 }
 
-function getUsersPagerDuty(){
-    return axios.get(`${BASE_URL}/pagerduty/users`)
+async function getUsersPagerDuty(){
+    return axios.get(`${BASE_URL}/pagerduty/users`, await getAuthHeaders())
 }
 
-function getAniversariosDia(){
-    return axios.get(`${BASE_URL}/funcionarios/aniversarios`);
+async function getAniversariosDia(){
+    return axios.get(`${BASE_URL}/funcionarios/aniversarios`, await getAuthHeaders());
 }
 
-function criarHumor(body){
-    return axios.post(`${BASE_URL}/humor/`, body)
+async function criarHumor(body){
+    return axios.post(`${BASE_URL}/humor/`, body, await getAuthHeaders())
 }
 
-function buscarHumorArea(body){
-    return axios.post(`${BASE_URL}/humor/area`, body)
+async function buscarHumorArea(body){
+    return axios.post(`${BASE_URL}/humor/area`, body, await getAuthHeaders())
 }
 
-function buscarHumorFuncionario(body){
-    return axios.post(`${BASE_URL}/humor/funcionario`, body)
+async function buscarHumorFuncionario(body){
+    return axios.post(`${BASE_URL}/humor/funcionario`, body, await getAuthHeaders())
 }
 
 async function buscarGestoresInfo(){
@@ -161,84 +161,84 @@ async function deletarGestor(id){
     return axios.post(`${BASE_URL}/gestores/delete/${id}`, null, await getAuthHeaders())
 }
 
-function buscarInfoCriarFunc(){
-    return axios.get(`${BASE_URL}/funcionarios/criarinfo`)
+async function buscarInfoCriarFunc(){
+    return axios.get(`${BASE_URL}/funcionarios/criarinfo`, await getAuthHeaders())
 }
 
-function editarVacation(body){
-    return axios.post(`${BASE_URL}/ferias/editar`, body)
+async function editarVacation(body){
+    return axios.post(`${BASE_URL}/ferias/editar`, body, await getAuthHeaders())
 }
 
-function approveVacation(body){
-    return axios.post(`${BASE_URL}/ferias/aprovar`, body)
+async function approveVacation(body){
+    return axios.post(`${BASE_URL}/ferias/aprovar`, body, await getAuthHeaders())
 }
 
-function deleteVacation(body){
-    return axios.post(`${BASE_URL}/ferias/delete`, body)
+async function deleteVacation(body){
+    return axios.post(`${BASE_URL}/ferias/delete`, body, await getAuthHeaders())
 }
 
-function buscarFeriasGestor(body){
-    return axios.post(`${BASE_URL}/ferias/analise/gestor`, body)
+async function buscarFeriasGestor(body){
+    return axios.post(`${BASE_URL}/ferias/analise/gestor`, body, await getAuthHeaders())
 }
 
-function buscarFeriasRH(body){
-    return axios.post(`${BASE_URL}/ferias/analise/rh`, body)
+async function buscarFeriasRH(body){
+    return axios.post(`${BASE_URL}/ferias/analise/rh`, body, await getAuthHeaders())
 }
 
-function concluirFerias(id){
-    return axios.get(`${BASE_URL}/ferias/concluir/${id}`)
+async function concluirFerias(id){
+    return axios.get(`${BASE_URL}/ferias/concluir/${id}`, await getAuthHeaders())
 }
 
-function buscarNotificacoes(body){
-    return axios.post(`${BASE_URL}/notificacoes`, body)
+async function buscarNotificacoes(body){
+    return axios.post(`${BASE_URL}/notificacoes`, body, await getAuthHeaders())
 }
 
-function buscarComunicadosHoje(body){
-    return axios.post(`${BASE_URL}/comunicados/hoje`, body)
+async function buscarComunicadosHoje(body){
+    return axios.post(`${BASE_URL}/comunicados/hoje`, body, await getAuthHeaders())
 }
 
-function buscarComunicadosEmail(body){
-    return axios.post(`${BASE_URL}/comunicados`, body)
+async function buscarComunicadosEmail(body){
+    return axios.post(`${BASE_URL}/comunicados`, body, await getAuthHeaders())
 }
 
-function criarComunicados(body){
-    return axios.post(`${BASE_URL}/comunicados/criar`, body)
+async function criarComunicados(body){
+    return axios.post(`${BASE_URL}/comunicados/criar`, body, await getAuthHeaders())
 }
 
-function confirmarLeituraComunicado(body){
-    return axios.post(`${BASE_URL}/comunicados/confirmar/`, body)
+async function confirmarLeituraComunicado(body){
+    return axios.post(`${BASE_URL}/comunicados/confirmar/`, body, await getAuthHeaders())
 }
 
-function buscarFuncionarioPorArea(body){
-    return axios.post(`${BASE_URL}/funcionarios/atuais/area`, body)
+async function buscarFuncionarioPorArea(body){
+    return axios.post(`${BASE_URL}/funcionarios/atuais/area`, body, await getAuthHeaders())
 }
 
-function buscarFuncionarioAtivo(){
-    return axios.get(`${BASE_URL}/funcionarios/atuais`, )
+async function buscarFuncionarioAtivo(){
+    return axios.get(`${BASE_URL}/funcionarios/atuais`, await getAuthHeaders())
 }
 
-function criarFeedbackOnboarding(body){
-    return axios.post(`${BASE_URL}/feedback/criar/onboarding`, body)
+async function criarFeedbackOnboarding(body){
+    return axios.post(`${BASE_URL}/feedback/criar/onboarding`, body, await getAuthHeaders())
 }
 
-function buscarFeedbackOnboarding(){
-    return axios.get(`${BASE_URL}/feedback/buscar/onboarding`)
+async function buscarFeedbackOnboarding(){
+    return axios.get(`${BASE_URL}/feedback/buscar/onboarding`, await getAuthHeaders())
 }
 
-function validarFeedbackOnboarding(id){
-    return axios.get(`${BASE_URL}/feedback/validar/onboarding/${id}`)
+async function validarFeedbackOnboarding(id){
+    return axios.get(`${BASE_URL}/feedback/validar/onboarding/${id}`, await getAuthHeaders())
 }
 
-function buscarOrganograma(){
-    return axios.get(`${BASE_URL}/denodo/organograma`)
+async function buscarOrganograma(){
+    return axios.get(`${BASE_URL}/denodo/organograma`, await getAuthHeaders())
 }
 
-function buscarAreas(){
-    return axios.get(`${BASE_URL}/areas`)
+async function buscarAreas(){
+    return axios.get(`${BASE_URL}/areas`, await getAuthHeaders())
 }
 
-function ragQuery(body){
-    return axios.post(`${BASE_URL}/rag/pergunta`, body)
+async function ragQuery(body){
+    return axios.post(`${BASE_URL}/rag/pergunta`, body, await getAuthHeaders())
 }
 
 async function getNoticias(params){
