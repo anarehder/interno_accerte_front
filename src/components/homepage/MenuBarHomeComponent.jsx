@@ -139,6 +139,10 @@ function MenuBarHomeComponent({searchBar, setSearchBar, setFilteredContacts}) {
                         <DropdownItem><Link to={"/dashprojetos "}>Painel de Projetos</Link></DropdownItem>
                         <DropdownItem><Link to={"/plantoes "}>Plantões</Link></DropdownItem>
                         {
+                            (user?.mail === 'ana.rehder@accerte.com.br' || user?.mail === 'daniel.garcia@accerte.com.br') &&
+                            <DropdownItem><Link to={"/plantoes-jira "}>Plantões (Jira)</Link></DropdownItem>
+                        }
+                        {
                             canSeeTPA &&
                             <DropdownItem><Link to={"/tpa "}>TPA</Link></DropdownItem>
                         }
