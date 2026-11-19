@@ -30,6 +30,10 @@ function MenuBarComponent() {
                     <Dropdown>
                         <DropdownItem><a href="mailto:atendimento@accerte.com.br?subject=Chamado%20Interno&body=Gostaria%20de%20solicitar%20..." target="blank">JIRA</a></DropdownItem>
                         <DropdownItem><Link to={"/plantoes "}>Plantões</Link></DropdownItem>
+                        {
+                            (user?.mail === 'ana.rehder@accerte.com.br' || user?.mail === 'daniel.garcia@accerte.com.br') &&
+                            <DropdownItem><Link to={"/plantoes-jira "}>Plantões (Jira)</Link></DropdownItem>
+                        }
                     </Dropdown>
                 </MenuItem>
                 <MenuItem>

@@ -129,6 +129,14 @@ async function getUsersPagerDuty(){
     return axios.get(`${BASE_URL}/pagerduty/users`, await getAuthHeaders())
 }
 
+async function getEscalaJira(params){
+    return axios.get(`${BASE_URL}/jira/escala?${params}`, await getAuthHeaders())
+}
+
+async function getUsersJira(){
+    return axios.get(`${BASE_URL}/jira/users`, await getAuthHeaders())
+}
+
 async function getAniversariosDia(){
     return axios.get(`${BASE_URL}/funcionarios/aniversarios`, await getAuthHeaders());
 }
@@ -286,6 +294,6 @@ async function deletarNoticia(id){
 }
 
 
-const apiService = { getPosts, createUser, editUser, getVacation, getEscala, createEscala, editScale, getEscalaPadrao, salvarEscalaPadrao, createVacation, createLicense, getVacationByPeriod, getVacationByEmail, getVacationByContract, getVagasInfo, createVagas, deleteVagas, getVagas, getFullVagas, getSugestoes, criarSugestoes, getOnCallsPagerDuty, getEscalaPagerDuty, getUsersPagerDuty , editarVagaStatus, liberarEdicaoVaga, editarVaga, getAniversariosDia, criarHumor, buscarHumorArea, buscarHumorFuncionario, buscarGestoresInfo, criarGestor, editarGestor, deletarGestor, buscarInfoCriarFunc, editarVacation, approveVacation, deleteVacation, buscarFeriasGestor, buscarFeriasRH, concluirFerias, buscarNotificacoes, buscarComunicadosHoje, buscarComunicadosEmail, criarComunicados, confirmarLeituraComunicado, buscarFuncionarioPorArea, getVacationAreaByPeriod,getVacationAreaByEmail, buscarFuncionarioAtivo, criarFeedbackOnboarding, buscarFeedbackOnboarding, validarFeedbackOnboarding, buscarOrganograma, buscarAreas, ragQuery, getNoticias, getNoticiaPorSlug, getNoticiasTags, getLastNoticias, getNoticiasCategorias, criarCategoriaNoticia, getNoticiasGerenciar, getNoticiaGerenciarPorId, criarNoticia, editarNoticia, deletarNoticia }
+const apiService = { getPosts, createUser, editUser, getVacation, getEscala, createEscala, editScale, getEscalaPadrao, salvarEscalaPadrao, createVacation, createLicense, getVacationByPeriod, getVacationByEmail, getVacationByContract, getVagasInfo, createVagas, deleteVagas, getVagas, getFullVagas, getSugestoes, criarSugestoes, getOnCallsPagerDuty, getEscalaPagerDuty, getUsersPagerDuty, getEscalaJira, getUsersJira, editarVagaStatus, liberarEdicaoVaga, editarVaga, getAniversariosDia, criarHumor, buscarHumorArea, buscarHumorFuncionario, buscarGestoresInfo, criarGestor, editarGestor, deletarGestor, buscarInfoCriarFunc, editarVacation, approveVacation, deleteVacation, buscarFeriasGestor, buscarFeriasRH, concluirFerias, buscarNotificacoes, buscarComunicadosHoje, buscarComunicadosEmail, criarComunicados, confirmarLeituraComunicado, buscarFuncionarioPorArea, getVacationAreaByPeriod,getVacationAreaByEmail, buscarFuncionarioAtivo, criarFeedbackOnboarding, buscarFeedbackOnboarding, validarFeedbackOnboarding, buscarOrganograma, buscarAreas, ragQuery, getNoticias, getNoticiaPorSlug, getNoticiasTags, getLastNoticias, getNoticiasCategorias, criarCategoriaNoticia, getNoticiasGerenciar, getNoticiaGerenciarPorId, criarNoticia, editarNoticia, deletarNoticia }
 
 export default apiService;
