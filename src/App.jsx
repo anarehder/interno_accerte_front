@@ -27,6 +27,7 @@ import VagasAbertasPage from "./pages/VagasAbertasPage";
 import PlantoesTIPage from "./pages/PlantoesTIPage";
 import LoginPage from "./pages/LoginPage";
 import HomePage from "./pages/HomePage";
+import HomePagev2 from "./pages/HomePagev2";
 import ComunicadosPage from "./pages/ComunicadosPage";
 import NoticiaDetalhePage from "./pages/NoticiaDetalhePage";
 import ListaNoticiasPage from "./pages/ListaNoticiasPage";
@@ -81,6 +82,7 @@ function App() {
                 <Route path="/" element={<LoginPage />} />
                 <Route element={<ProtectedRoute />}>
                   <Route path="/homepage" element={<HomePage />} />
+                  <Route path="/homepagev2" element={<HomePagev2 />} />
                   <Route path="/admin" element={<AdminPage />} />
                   <Route path="/sobre" element={<AboutUsPage />} />
                   <Route path="/beneficios" element={<BenefitsPage />} />
