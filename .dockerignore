@@ -1,0 +1,16 @@
+node_modules
+dist
+dist-ssr
+.git
+.github
+.vscode
+.idea
+certs
+documentacao
+teste
+*.env
+.env*
+*.log
+Dockerfile
+.dockerignore
+bitbucket-pipelines.yml

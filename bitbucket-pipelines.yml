@@ -1,0 +1,97 @@
+# CI/CD da intranet (front-intranet): build da imagem arm64 -> OCIR -> atualiza a tag
+# no gitops-apps -> Argo CD sincroniza em https://intranet.int.accerte.com.br
+#
+# Mesmo fluxo do app-accerte (backend-plantoes).
+#
+# Variaveis do repositorio (Repository settings -> Repository variables):
+#   OCIR_REGISTRY       ex.: gru.ocir.io
+#   OCIR_NAMESPACE      namespace da tenancy (ide6smqto1kk)
+#   OCIR_USERNAME       usuario do OCIR (sem o namespace na frente)
+#   OCIR_AUTH_TOKEN     auth token do OCIR                         [secured]
+#   GITOPS_REPO_TOKEN   access token com escrita no gitops-apps    [secured]
+#   GITOPS_GIT_USER_NAME / GITOPS_GIT_USER_EMAIL   autor do commit no gitops-apps
+#   VITE_APP_CLIENT     client ID do app registration do Entra ID (MSAL)
+#   VITE_API_URL        authority do Entra ID (https://login.microsoftonline.com/<tenant>)
+#   VITE_BACKEND_URL    URL da API consumida pela intranet
+#   VITE_OCI_BUCKET     URL do bucket OCI
+#   VITE_API_FACEBOOK_PAGE_ID, VITE_API_FACEBOOK_ACCESS_TOKEN   (widget do Instagram)
+#
+# Opcionais (tem default):
+#   OCIR_REPOSITORY        front-intranet
+#   GITOPS_REPO_FULL_NAME  accerte/gitops-apps
+#   GITOPS_IMAGE_FILE      apps/intranet/front-intranet/kustomization.yaml
+#   GITOPS_BRANCH          main
+
+image: atlassian/default-image:4
+
+options:
+  docker: true
+
+definitions:
+  services:
+    docker:
+      memory: 3072
+
+  steps:
+    - step: &docker-build
+        name: CI - Docker build validation
+        services:
+          - docker
+        script:
+          # O builder roda nativo (amd64) e o estagio final arm64 so tem COPY:
+          # sem QEMU (o Bitbucket nao permite --privileged) e sem buildx.
+          - export DOCKER_BUILDKIT=1
+          - docker build --platform linux/arm64 -t "front-intranet:${BITBUCKET_COMMIT}" .
+
+    - step: &build-and-push
+        name: CI - Build and push image
+        services:
+          - docker
+        script:
+          - export IMAGE_TAG="${BITBUCKET_BUILD_NUMBER}-${BITBUCKET_COMMIT}"
+          - export IMAGE_NAME="${OCIR_REGISTRY}/${OCIR_NAMESPACE}/${OCIR_REPOSITORY:-front-intranet}:${IMAGE_TAG}"
+          - echo "${OCIR_AUTH_TOKEN}" | docker login "${OCIR_REGISTRY}" -u "${OCIR_NAMESPACE}/${OCIR_USERNAME}" --password-stdin
+          - export DOCKER_BUILDKIT=1
+          - >-
+            docker build --platform linux/arm64
+            --build-arg VITE_APP_CLIENT="${VITE_APP_CLIENT}"
+            --build-arg VITE_API_URL="${VITE_API_URL}"
+            --build-arg VITE_BACKEND_URL="${VITE_BACKEND_URL}"
+            --build-arg VITE_OCI_BUCKET="${VITE_OCI_BUCKET}"
+            --build-arg VITE_API_FACEBOOK_PAGE_ID="${VITE_API_FACEBOOK_PAGE_ID}"
+            --build-arg VITE_API_FACEBOOK_ACCESS_TOKEN="${VITE_API_FACEBOOK_ACCESS_TOKEN}"
+            -t "${IMAGE_NAME}" .
+          - docker push "${IMAGE_NAME}"
+          - printf "%s" "${IMAGE_TAG}" > image-tag.txt
+        artifacts:
+          - image-tag.txt
+
+    - step: &update-gitops
+        name: CD - Update GitOps repo
+        script:
+          - |
+            export IMAGE_TAG="$(cat image-tag.txt)"
+            export GITOPS_CLONE_DIR="${BITBUCKET_CLONE_DIR}/gitops"
+            export GITOPS_IMAGE_FILE="${GITOPS_IMAGE_FILE:-apps/intranet/front-intranet/kustomization.yaml}"
+            git clone "https://x-token-auth:${GITOPS_REPO_TOKEN}@bitbucket.org/${GITOPS_REPO_FULL_NAME:-accerte/gitops-apps}.git" "${GITOPS_CLONE_DIR}"
+            cd "${GITOPS_CLONE_DIR}"
+            git config user.name "${GITOPS_GIT_USER_NAME}"
+            git config user.email "${GITOPS_GIT_USER_EMAIL}"
+            sed -i "s|^\(\s*newTag:\s*\).*|\1\"${IMAGE_TAG}\"|" "${GITOPS_IMAGE_FILE}"
+            git add "${GITOPS_IMAGE_FILE}"
+            if git diff --cached --quiet; then
+              echo "Sem alteracoes no repo GitOps"
+              exit 0
+            fi
+            git commit -m "ci(front-intranet): update image tag to ${IMAGE_TAG}"
+            git push origin "${GITOPS_BRANCH:-main}"
+
+pipelines:
+  pull-requests:
+    "**":
+      - step: *docker-build
+
+  branches:
+    main:
+      - step: *build-and-push
+      - step: *update-gitops
