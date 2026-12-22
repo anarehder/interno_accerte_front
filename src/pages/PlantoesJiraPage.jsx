@@ -117,7 +117,7 @@ const PlantoesJiraPage = () => {
   if (!USUARIOS_PERMITIDOS.includes(user?.mail?.toLowerCase())) {
     return (
       <Container>
-        <HeaderNewComponent pageTitle={"Escala Plantões Sustentação (Jira)"} />
+        <HeaderNewComponent pageTitle={"Escala Plantões Sustentação"} />
         <AcessoNegado>Você não tem permissão para acessar esta página.</AcessoNegado>
       </Container>
     );
@@ -129,7 +129,7 @@ const PlantoesJiraPage = () => {
         Baixar Escala
       </Button>
       <Container ref={imageRef}>
-        <HeaderNewComponent pageTitle={"Escala Plantões Sustentação (Jira)"} />
+        <HeaderNewComponent pageTitle={"Escala Plantões Sustentação"} />
         <WeekHeader>
           <NavGroup $hidden={ocultarControles}>
             <button onClick={goToPreviousWeek}> ⏮ Semana Anterior</button>

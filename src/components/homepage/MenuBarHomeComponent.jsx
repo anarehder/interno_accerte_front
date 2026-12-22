@@ -137,11 +137,7 @@ function MenuBarHomeComponent({searchBar, setSearchBar, setFilteredContacts}) {
                         {/* <DropdownItem><a href="mailto:atendimento@accerte.com.br?subject=Chamado%20Interno&body=Gostaria%20de%20solicitar%20..." target="blank">JIRA E-mail</a></DropdownItem> */}
                         <DropdownItem><a href="https://accertetecnologia.atlassian.net/servicedesk/customer/portal/71" target="blank">JIRA Portal</a></DropdownItem>
                         <DropdownItem><Link to={"/dashprojetos "}>Painel de Projetos</Link></DropdownItem>
-                        <DropdownItem><Link to={"/plantoes "}>Plantões</Link></DropdownItem>
-                        {
-                            (user?.mail === 'ana.rehder@accerte.com.br' || user?.mail === 'daniel.garcia@accerte.com.br') &&
-                            <DropdownItem><Link to={"/plantoes-jira "}>Plantões (Jira)</Link></DropdownItem>
-                        }
+                        <DropdownItem><Link to={"/plantoes-jira "}>Plantões</Link></DropdownItem>
                         {
                             canSeeTPA &&
                             <DropdownItem><Link to={"/tpa "}>TPA</Link></DropdownItem>

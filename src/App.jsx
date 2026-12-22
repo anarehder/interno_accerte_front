@@ -24,7 +24,6 @@ import BeneficiosPage from "./pages/BeneficiosPage";
 import FAQPage from "./pages/FAQPage";
 import ParceriaEducacionalPage from "./pages/ParceriaEducacionalPage";
 import VagasAbertasPage from "./pages/VagasAbertasPage";
-import PlantoesTIPage from "./pages/PlantoesTIPage";
 import PlantoesJiraPage from "./pages/PlantoesJiraPage";
 import LoginPage from "./pages/LoginPage";
 import HomePage from "./pages/HomePage";
@@ -104,7 +103,6 @@ function App() {
                   <Route path="/parceriaeducacional" element={<ParceriaEducacionalPage />} />
                   <Route path="/beneficios" element={<BeneficiosPage />} />
                   {/* <Route path="/vagasemaberto" element={<VagasAbertasPage />} /> */}
-                  <Route path="/plantoes" element={<PlantoesTIPage />} />
                   <Route path="/plantoes-jira" element={<PlantoesJiraPage />} />
                   <Route path="/comunicados" element={<ComunicadosPage />} />
                   <Route path="/noticias" element={<ListaNoticiasPage />} />
