@@ -5,12 +5,8 @@ import HeaderNewComponent from '../components/basic/HeaderNewComponent';
 import { useRef } from 'react';
 import { toPng } from "html-to-image";
 import download from "downloadjs";
-import { useAuth } from "../contexts/AuthContext";
-
-const USUARIOS_PERMITIDOS = ['ana.rehder@accerte.com.br', 'daniel.garcia@accerte.com.br'];
 
 const PlantoesJiraPage = () => {
-  const { user } = useAuth();
   const [duration, setDuration] = useState(7);
   const [currentDay, setCurrentDay] = useState(new Date(new Date().setHours(0, 0, 0, 0)));
   const [lastDay, setLastDay] = useState(() => {
@@ -114,15 +110,6 @@ const PlantoesJiraPage = () => {
     });
   }, [ocultarControles]);
 
-  if (!USUARIOS_PERMITIDOS.includes(user?.mail?.toLowerCase())) {
-    return (
-      <Container>
-        <HeaderNewComponent pageTitle={"Escala Plantões Sustentação"} />
-        <AcessoNegado>Você não tem permissão para acessar esta página.</AcessoNegado>
-      </Container>
-    );
-  }
-
   return (
     <>
       <Button onClick={handleDownload}>
@@ -177,16 +164,6 @@ const Container = styled.div`
     margin-bottom: 30px;
     background-color: #F0F5F9;
 `;
-
-const AcessoNegado = styled.div`
-    width: 100%;
-    justify-content: center;
-    text-align: center;
-    font-size: 18px;
-    color: #555;
-    margin-top: 60px;
-`;
-
 
 const WeekHeader = styled.div`
   max-width: 90%;
